@@ -25,7 +25,7 @@ are required to make registering the XDP helper possible. Although the work on p
 
 A pre-built package can be downloaded from the [Releases page](https://github.com/G-Core/linux-regex-module/releases)
 
-# Install from sources
+## Install from sources
 
 
 
