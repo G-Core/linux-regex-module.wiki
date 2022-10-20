@@ -20,7 +20,9 @@ The `libhs.a` module provides configuration facilities by compiling
 textual representation of a regular expression into the database format
 the runtime can use.
 
-## Prepare your system
+## Installation
+
+See the [installation guide](https://github.com/G-Core/linux-regex-module/wiki/Installation).
 
 ## Usage example
 
