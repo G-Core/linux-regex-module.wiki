@@ -1,3 +1,5 @@
+## Build a patched kernel version
+
 **Supported Linux kernel version: 5.17**
 
 To process reguler expressions at the highest speeds possible, the REGEX runtime must
@@ -18,3 +20,12 @@ The next series of patches (
 [second](https://github.com/G-Core/linux-regex-module/blob/linux-rex/linux-patches/0002-GCORE-bpf-allow-dynamic-kfuncs-in-XDP-programs.patch), 
 [third](https://github.com/G-Core/linux-regex-module/blob/linux-rex/linux-patches/0003-bpf-Introduce-mem-size-argument-pair-support-for-kfu.patch))
 are required to make registering the XDP helper possible. Although the work on providing eBPF helpers inside loadable modules was started in Linux 5.16, it wasn't completed until Linux 5.18. We intend to update the module to use the latest stable kernel and these patch series are going to be obsoleted and not required.
+
+## Install from packeges
+
+A pre-built package can be downloaded from the [Releases page](https://github.com/G-Core/linux-regex-module/releases)
+
+# Install from sources
+
+
+
