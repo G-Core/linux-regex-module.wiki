@@ -6,7 +6,7 @@ To work with regular expressions in the eBPF these 3 components are required:
 
 See the [Installation page](Installation) for more details about kernel patches and installation steps. 
 
-## eBPF API
+# eBPF API
 
 When loaded, `xdp_rex.ko` exposes two helpers to XDP programs:
 
@@ -39,8 +39,26 @@ Return values:
 > Note, that programs linked with that helpers won't load without ``xdp_rex`` module.
 
 
+# XDP program example
+
+```c
+
+  #include "rex.h"
+
+  SEC("xdp")
+  int dummy(struct xdp_md *xdp)
+  {
+     struct rex_scan_attr attr = {};
+     attr.database_id = 1234;
+     __u32 len = xdp->data_end - xdp->data;
+     return bpf_xdp_scan_bytes(xdp, 0, len, &attr);
+  }
+```
+
+
 ## Module configuration
 
+Before an XDP 
 
 
 Configuration plane must compile and upload regular expressions beforehand and tell BPF program identifier taken from `/sys/kernel/config/rex/<pattern_name>/id`.
@@ -50,7 +68,7 @@ Example runbook
 
 Configure sample database:
 
-.. code-block:: bash
+```bash
 
   # Insert module
   insmod xdp_rex.ko
@@ -71,37 +89,22 @@ Configure sample database:
   diff /sys/kernel/config/rex/hello/database out/``.db
   # Assign our own ID to the database
   cat 1234 > /sys/kernel/config/rex/hello/id
+```
 
 
-.. code-block:: c
 
-  #include "rex.h"
-
-  SEC("xdp")
-  int dummy(struct xdp_md *xdp)
-  {
-     struct rex_scan_attr attr = {};
-     attr.database_id = 1234;
-     __u32 len = xdp->data_end - xdp->data;
-     return bpf_xdp_scan_bytes(xdp, 0, len, &attr);
-  }
-
-.. code-block:: bash
-
+```bash
   bpftool prog load dummy.o /sys/fs/bpf/dummy
   echo 'xxx foobar yyy' > data.txt
   bpftool prog run pinned /sys/fs/bpf/dummy data_in data.txt repeat 1
+```
 
-Unloading `xdp_rex` module
---------------------------
+# Unloading `xdp_rex` module
 
-To unload module the following conditions must met:
+The following conditions must be met before the module can be unloaded:
 
-- /sys/kernel/config/rex is emtpy,
-- there are no bpf programs linked with helper left.
-
-## XDP example
-
+- All the regular expression databases are removed, and the `/sys/kernel/config/rex` is empty,
+- No eBPF programs linked with helper left loaded.
 
 
 
