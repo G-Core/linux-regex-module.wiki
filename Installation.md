@@ -40,3 +40,13 @@ After installation, the DKMS subsystem will build the module.
 ```
 apt-get install -y ./linux-rex-dkms_*_all.deb 
 ```
+
+## Userspace tools
+
+For the configuration part, a usual build of the Hyper scan may be used. But build from sources
+is also possible: 
+
+```
+cmake -B build -DFAT_RUNTIME=OFF
+cmake --build build -j$(nproc)
+```
