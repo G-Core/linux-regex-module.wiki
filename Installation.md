@@ -1,4 +1,4 @@
-## Build a patched kernel version
+# Build a patched kernel version
 
 **Supported Linux kernel version: 5.17**
 
@@ -21,13 +21,13 @@ The next series of patches (
 [third](https://github.com/G-Core/linux-regex-module/blob/linux-rex/linux-patches/0003-bpf-Introduce-mem-size-argument-pair-support-for-kfu.patch))
 are required to make registering the XDP helper possible. Although the work on providing eBPF helpers inside loadable modules was started in Linux 5.16, it wasn't completed until Linux 5.18. We intend to update the module to use the latest stable kernel, and these patch series are going to be obsoleted and not required.
 
-## Install from packages
+# Install from packages
 
 Installation packages are not yet provided. They will be available on the
 [Releases page](https://github.com/G-Core/linux-regex-module/releases)
 after porting the module to Linux 5.18+ will be finished.
 
-## Install from sources
+# Install from sources
 
 To build a DEB package, run the command below:
 
@@ -41,7 +41,7 @@ After installation, the DKMS subsystem will build the module.
 apt-get install -y ./linux-rex-dkms_*_all.deb 
 ```
 
-## Userspace tools
+# Userspace tools
 
 For the configuration part, a usual build of the Hyper scan may be used. But build from sources
 is also possible: 
