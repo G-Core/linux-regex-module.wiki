@@ -26,3 +26,7 @@ See the [installation guide](Installation).
 
 # Usage example
 Refer to [usage page](https://github.com/G-Core/linux-regex-module/wiki/Using-the-linux-rex-module).
+
+# Limitations
+
+The module doesn't support batch operations, as XDP doesn't provide that feature.
