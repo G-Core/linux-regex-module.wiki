@@ -1,4 +1,4 @@
-## Why Hyperscan?
+# Why Hyperscan?
 
 - 3-clause BSD license suits for the kernel,
 - Designed to be as fast as possible,
@@ -9,7 +9,7 @@
 - No memory allocations on the datapath
 
 
-## Architecture
+# Architecture
 
 The `linux-rex` module relies on the Hyperscan database serialization feature.
 Hyperscan is designed to be modular. The `libhs_runtime.a` provides
@@ -20,10 +20,9 @@ The `libhs.a` module provides configuration facilities by compiling
 textual representation of a regular expression into the database format
 the runtime can use.
 
-## Installation
+# Installation
 
-See the [installation guide](https://github.com/G-Core/linux-regex-module/wiki/Installation).
+See the [installation guide](Installation).
 
-## Usage example
-
-## Configuration example
+# Usage example
+Refer to [usage page](https://github.com/G-Core/linux-regex-module/wiki/Using-the-linux-rex-module).
