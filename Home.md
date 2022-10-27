@@ -20,6 +20,10 @@ The `libhs.a` module provides configuration facilities by compiling
 textual representation of a regular expression into the database format
 the runtime can use.
 
+## Limitations
+
+The module doesn't support batch operations, as XDP doesn't provide that feature.
+
 # Installation
 
 See the [installation guide](Installation).
@@ -27,6 +31,6 @@ See the [installation guide](Installation).
 # Usage example
 Refer to [usage page](https://github.com/G-Core/linux-regex-module/wiki/Using-the-linux-rex-module).
 
-# Limitations
+# Videos
 
-The module doesn't support batch operations, as XDP doesn't provide that feature.
+[Netdev 0x16, THE Technical Conference on Linux Networking](https://netdevconf.info/0x16/session.html?When-regular-expressions-meet-XDP#)
