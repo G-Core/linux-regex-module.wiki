@@ -113,4 +113,20 @@ We have evaluated `XDP_DROP` and `XDP_TX` actions as primerally used in our netw
 ![image S1IDU1](https://user-images.githubusercontent.com/4696175/198269585-1d6e6ee9-aec0-4cec-a422-d99d1c0d6c4b.png)
 
 
+# Flame Graphs
 
+## XDP_DROP
+
+![image BQLAU1](https://user-images.githubusercontent.com/4696175/198270019-21fec929-535a-4f45-82dd-fec55846934f.png)
+
+BPF prog: 75%  
+Hyperscan: 28%  
+FPU load/store: 2.1%
+
+## XDP_TX
+
+![image MO9PU1](https://user-images.githubusercontent.com/4696175/198270248-702ca3ea-8353-477d-9ac0-4d72f45d1a48.png)
+
+BPF prog: 78%  
+Hyperscan: 40%  
+FPU load/store: 1.7%
