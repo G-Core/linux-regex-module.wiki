@@ -1,6 +1,6 @@
 # Requirements
 
-**Supported Linux kernel version: 5.17**
+**Supported Linux kernel version: 5.17**  
 **Supported Linux distribution: Ubuntu 20.04 LTS**
 
 To process regular expressions at the highest speeds possible, the REGEX runtime must
