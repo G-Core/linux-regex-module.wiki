@@ -33,6 +33,7 @@ We have evaluated `XDP_DROP` and `XDP_TX` actions as primerally used in our netw
 # Results
 
 ## XDP_DROP
+
 ### Mpps
 
 | pkt size |linerate |base    |literal |full payload scan |real-life |
@@ -69,5 +70,47 @@ We have evaluated `XDP_DROP` and `XDP_TX` actions as primerally used in our netw
 
 ![image HFWEU1](https://user-images.githubusercontent.com/4696175/198268279-446a3936-1eb1-4e97-a866-24267ba6b069.png)
 ![image BCELU1](https://user-images.githubusercontent.com/4696175/198268270-b25fde0d-54ef-480d-b7d0-bc828335aff3.png)
+
+
+## XDP_TX
+
+### Mpps
+
+| pkt size |linerate |base     |literal  |full payload scan |real-life |
+|:---------|--------:|--------:|--------:|-----------------:|---------:|
+| 1500     |32.0     |32.0     |32.0     |32.0              |32.0      |
+| 1000     |48.0     |48.0     |48.0     |48.0              |48.0      |
+| 512      |88.0     |88.0     |88.0     |80.0              |88.0      |
+| 256      |176.0    |151.0    |146.0    |95.0              |146.0     |
+| 128      |328.0    |220.0    |195.0    |98.0              |172.0     |
+| 64       |568.0    |286.0    |199.0    |176.0             |181.0     |
+
+
+### Gbps
+
+| pkt size |linerate |base     |literal  |full payload scan |real-life |
+|:---------|--------:|--------:|--------:|-----------------:|---------:|
+| 1500     |384.0    |384.0    |384.0    |384.0             |384.0     |
+| 1000     |379.0    |379.0    |379.0    |379.0             |379.0     |
+| 512      |368.0    |349.5    |349.5    |323.0             |349.5     |
+| 256      |356.0    |310.0    |299.0    |196.0             |300.0     |
+| 128      |346.0    |226.0    |200.0    |100.0             |176.0     |
+| 64       |304.0    |146.0    |102.0    |89.0              |101.0     |
+
+
+### CPU usage
+
+| pkt size |linerate |base     |literal  |full payload scan |real-life |
+|:---------|--------:|--------:|--------:|-----------------:|---------:|
+| 1500     |0%       |10%      |19%      |40%               |18%       |
+| 1000     |0%       |12%      |28%      |56%               |26%       |
+| 512      |0%       |22%      |48%      |98%               |45%       |
+| 256      |0%       |36%      |75%      |98%               |86%       |
+| 128      |0%       |53%      |98%      |98%               |99%       |
+| 64       |0%       |83%      |98%      |98%               |99%       |
+
+![image ETWWU1](https://user-images.githubusercontent.com/4696175/198269552-0307147e-c679-47ab-8c3c-d55109d683d1.png)
+![image S1IDU1](https://user-images.githubusercontent.com/4696175/198269585-1d6e6ee9-aec0-4cec-a422-d99d1c0d6c4b.png)
+
 
 
