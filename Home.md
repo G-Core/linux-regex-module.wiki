@@ -7,7 +7,6 @@
 - Wire format for compiled patterns,
 - Self-contained C runtime for scanning,
 - No memory allocations on the datapath
-- Test
 
 
 # Architecture
